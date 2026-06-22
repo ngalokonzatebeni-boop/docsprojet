@@ -1,0 +1,344 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-11 mx-auto">
+            <div class="card">
+            <div class="card-body">
+                 
+                 
+                <span>
+                <iconify-icon icon="solar:question-circle-bold" class="fs-7 d-flex text-muted" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-custom-class="tooltip-success" data-bs-title="Traffic Overview"></iconify-icon>
+                <strong class="text-dark">INTRODUCTION</strong>
+                </span>
+
+                <P>
+                La documentation de FLEXPAIE est votre guide complet pour comprendre et utiliser notre application de gestion de paie. Que vous soyez un nouvel utilisateur ou un administrateur expérimenté,
+                cette documentation vous fournira toutes les informations nécessaires pour tirer le meilleur parti de FLEXPAIE. Vous y trouverez des instructions détaillées, des conseils pratiques et des ressources utiles pour vous aider à naviguer dans les fonctionnalités de notre application et à optimiser votre expérience utilisateur.
+                </p>
+                
+               <p class="visite text-dark"></strong> VISITER NOTRE SITE</strong></p> 
+                <p>
+                Ce notre plaisir de vous faire decouvrir notre application flexpaie et de vous aider à comprendre comment elle fonctionne.
+                FlexPaie, votre solution de paiement électronique pour encaisser en toute simplicité et sécurité
+                Recevez vos paiements facilement en toute sécurité et rapidité avec FlexPaie, la solution de paiement électronique  qui accepte tous les moyens de paiement : cartes bancaires et mobile money.
+                Cette solution est hébergée sur un environnement certifié PCIDSS (cette norme garantit la sécurité de vos informations lorsque vous utilisez les services FlexPaie, et vous protège contre la fraude et la cybercriminalité).
+                Que vous soyez un marchand ou un client, FlexPaie est la solution idéale pour vous
+                </p>
+
+                
+                <p><strong>Les avantages du paiement en ligne avec FlexPaie :</strong></p>
+                <p >
+                    Encaisser les paiements rapidement et facilement Accepter tous les moyens de paiement électroniques (cartes bancaires et mobile money)
+                    Encaisser les paiements en toute sérénité avec notre solution sécurisée et fiable
+                    Bénéficier d’un tableau de bord dynamique reprenant toutes les transactions
+                
+                    Encaissement multicanal : Acceptez les paiements via QR Code, cartes bancaires et Mobile Money. Transfert direct : Les fonds sont virés instantanément sur le compte de votre choix (bancaire ou mobile) sans passer par un porte-monnaie intermédiaire.</br>Gestion centralisée : Suivi des ventes et des transactions 24h/24 via un tableau de bord unique doté d'un mini-système comptable.</br>
+                    Sécurité renforcée : Solution propulsée par VISA et certifiée PCIDSS pour limiter les risques liés au cash.
+                    Rapidité dans la perception des fonds 7/7 jours. En quelques secondes votre paiement est effectué
+                </p>
+                
+                
+                <h6 class="text-black"> L'INSTALLATION DE  FLEXPAIE</h6>
+                <p> 
+                Ceci est une page web contenant tout ce qui est en rapport à l'installation de flexpaie.
+                </p>
+                
+                <p>
+                Avoir un compte mobile money ou une carte bancaire ;                    
+                Télécharger notre application sur Play store ou Apple store ou accéder par USSD de votre opérateur GSM ; 
+                </br>Vous inscrire en renseignant les informations utiles sur le formulaire ou la page d'enregistrement.
+                L’application est disponible en 2 versions : « client » et « marchand ».
+                Le présent service n’est fourni que dans les limites de la capacité du réseau, 
+                des zones de couverture et des contraintes techniques, des opérateurs télécoms sur toute l’étendue de la République Démocratique du Congo. 
+                Notre application permet :
+                D’effectuer des paiements d’un client vers un marchand en utilisant soit son compte mobile money ou sa carte bancaire ;
+                D’effectuer des paiements en utilisant le Code du marchand ou son QR Code ;
+                Au marchand de recevoir des paiements sur l’un des comptes de paiement enregistré sur l’application ;
+                De transférer de l’argent d’une carte bancaire vers un compte mobile money quelconque ;
+                De pré-enregistrer divers comptes de paiement mobile ou des cartes bancaires.
+                </p>
+                
+                <p>
+                Nouveautés:
+                Intégration de la carte viza comme ;oyen de paienment.
+                Transferts de carte à carte(Visa vers Viza).
+                interopérabilité entre les comptes Mobile Money et les cartes viza.
+                Émission et gestion complète des cartes FlexCard.
+                Optimisation des performances et corrections techniques mineures
+                </p>
+            </div>
+            </div>
+        </div>
+
+        <div class="col-md-11 mx-auto p-1 bg-light">
+            <div class="card"  id="mobile">
+                <div class="card-body" >
+                    <h5 class="card-title"  >L'API DES MOBILES MONEY </h5>
+
+                    <p class="nouveau">
+                    <strong>Référence API</strong>
+                    
+                
+                    </br>que vous pouvez intégrer pour faciliter l'utilisation de FlexPaie
+                    </br>Pour utiliser les services M-Pesa,orangemoney,airtelmoney et afrimoney de ces réseaux  via l'API Flexpay, vous devez intégrer la plateforme de paiement unifiée qui gère les transactions
+                    </p>
+                    
+                    
+
+                    
+                    
+                    <div class="card shadow-sm mt-3">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span class="text-black">Exemple :</span>
+                        
+                        <button class="btn btn-sm btn-primary" onclick="copierCode1()">Copier</button>
+                    </div>
+                    
+                    <div class="card-body bg-light px-3">
+                        {% verbatim %}
+                        <code class="mb-0 p-0">
+                            { 
+                            <div class="ps-4" id='code-api-1'> 
+                                "merchant": "{{my-merchant-code}}",<br>
+                                "type": 1,<br>
+                                "reference": "reference unique pour cette transaction",<br>
+                                "phone": "24385XXXXXXX", <span class='text-success'>// par rapport a votre operateur</span><br>
+                                "amount": 100,<br>
+                                "currency": "CDF",<br>
+                                "callbackUrl": "votre url de callback"<br>
+                            </div>   
+                            }
+                        </code>
+                        {% endverbatim %}
+                    
+                    </div>
+                    </div>
+                                
+                    <script>
+                    function copierCode1() {
+                        const texte = document.getElementById('code-api-1').innerText;
+
+                        navigator.clipboard.writeText(texte).then(() => {
+                            alert('Code copié avec succès !');
+                        });
+
+                    }
+                    </script>
+                    
+                    
+                            
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-11 mx-auto p-1 bg-light" >
+            <div class="card">
+                <div class="card-body" id="carte">
+                    <h5 class="card-title">L API  DE LA CARTE</h5>
+
+                    <p class="nouveau" >
+                    <strong>reference carte</strong>
+                    
+                
+                    </br>Encaissez vos paiements rapidement grâce à notre API performante et intuitive
+                    Économisez du temps et des ressources d’ingénierie avec une fonctionnalité de paiement unifiée.
+                    </p>
+                    
+                    
+
+                    
+                    
+                    <div class="card shadow-sm mt-3">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>exemple :</span>
+                        
+                        <button class="btn btn-sm btn-primary" onclick="copierCode2()">Copier</button>
+                    </div>
+                    
+                    <div class="card-body bg-light px-3">
+                        {% verbatim %}
+                        <code class="mb-0 p-0">
+                            { 
+                                    <div class="ps-4" id='code-api-2'>
+                                        "authorization" : "{{my-token}}",</br>
+                                        "merchant" : "{{my-merchant-code}}",</br>
+                                        "reference": "remplacez par votre reference unique pour cette transaction",</br>
+                                        "amount": 2,</br>
+                                        "currency": "USD",</br>
+                                        "description": "remplacez par la description de la transaction",</br>
+                                        "callback_url": "votre url de callback",</br>
+                                        "approve_url": "votre url en cas de succès",</br>
+                                        "cancel_url": "votre url en cas d'annulation",</br>
+                                        "decline_url": "votre url en cas d'échec"</br>
+                                    </div>
+                              
+                            }
+                        </code>
+                        {% endverbatim %}
+                    
+                    </div>
+                    </div>
+                                
+                    <script>
+                    function copierCode2() {
+                        const texte = document.getElementById('code-api-2').innerText;
+
+                        navigator.clipboard.writeText(texte).then(() => {
+                        alert('Code copié avec succès !');
+                        });
+
+                    }
+                    </script>
+                    
+                    
+                    
+
+                            
+                </div>
+            </div>
+        </div>
+        <div class="col-md-11 mx-auto p-1 bg-light">
+            <div class="card" id="trans">
+                <div class="card-body">
+                    <h5 class="card-title">CHECK TRANSACTION </h5>
+
+                    <p class="nouveau">
+                    <strong>API</strong>
+                    </br>Une API check transaction (ou API de vérification de transaction) est une interface de programmation qui permet à une application de communiquer avec un système de paiement ou bancaire 
+                    </br>pour vérifier en temps réel le statut d'une opération financière (paiement validé, échoué, en attente ou remboursé)
+                    </br>
+                    </p>
+                
+                    </p>
+                    <div class="card shadow-sm mt-3">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Exemple :</span>
+                        
+                        <button class="btn btn-sm btn-primary" onclick="copierCode3()">Copier</button>
+                    </div>
+                    
+                    <div class="card-body bg-light px-3" >
+                        {% verbatim %}
+                        <code class="mb-0 p-0"id="codeapi">
+                            { 
+                             <div class="ps-4" id='code-api-3'>
+                                {
+                                 "code": "0",</br>
+                                 "message": "Le paiement a été traité avec succès",</br>
+                                 "transaction":</br>
+                                 {
+                                    "reference": "test push insomnia 3103",</br>
+                                    "amount": "100.0",</br>
+                                    "amountCustomer": "103.0",</br>
+                                    "currency": "CDF",</br>
+                                    "createdAt": "31-03-2025 09:33:29",</br>
+                                    "status": "0",</br>
+                                    "channel": "mpesa"</br>
+                                    }
+                                }
+    
+                             </div>   
+                            }
+                        </code>
+                        {% endverbatim %}
+                    
+                    </div>
+                    </div>
+                                
+                     <script>
+                    function copierCode3() {
+                        const texte = document.getElementById('code-api-3').innerText;
+
+                        navigator.clipboard.writeText(texte).then(() => {
+                        alert('Code copié avec succès !');
+                        });
+
+                    }
+                    </script>
+                    
+                    
+                            
+                </div>
+            </div>
+        </div>
+        <div class="col-md-11 mx-auto p-0 bg-light">
+            <div class="card" id="host">
+                <div class="card-body">
+                    <h5 class="card-title">LES APIS D'HOSTER </h5>
+
+                    <p class="nouveau">
+                    <strong>Hoster</strong>
+                     est un service qui permet de stocker, gérer et exécuter une Interface de Programmation d'Application (API) sur des serveurs distants. 
+                     </br>Il garantit que votre API reste accessible, sécurisée et performante pour traiter les requêtes 
+                
+                    
+                    </p>
+                    
+                    
+
+                    
+                    
+                    <div class="card shadow-sm mt-3">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>exemple :</span>
+                        
+                        <button class="btn btn-sm btn-primary" onclick="copierCode4()">Copier</button>
+                    </div>
+                    
+                    <div class="card-body bg-light px-3">
+                        {% verbatim %}
+                        <code class="mb-0 p-0" id='code-api-4'>
+                           
+                            {
+                                <div class="ps-4">
+                                "authorization" : "{{ _['my-token'] }}",</br>
+                                "merchant" : "{{ _['my-merchant-code'] }}",</br>
+                                "reference": "001",</br>
+                                "currency": "CDF",</br>
+                                    "amount": 100,</br>
+                                "description": "Paiement test",</br>
+                                "callback_url": "https://localhost/callback",</br>
+                                "approve_url": "https://localhost/approve",</br>
+                                "cancel_url": "https://localhost/cancel",</br>
+                                "decline_url": "https://localhost:8000/decline",</br>
+                                    "home_url" : "https://localhost:8000/home"</br>
+                                </div>
+                            }
+
+                                <p>reponse model</P> 
+                                {
+                                    "code": "0",</br>
+                                    "message": "Ok",</br>
+                                    "orderNumber": "6a33c9728feab_1781778802",</br>
+                                    "url": "https://cardpayment.flexpay.cd/vpos/pay/6a33c9728feab_1781778802"</br>
+                                }
+
+
+                        </code>
+                        {% endverbatim %}
+                    
+                    </div>
+                    </div>
+                                
+                    <script>
+                    function copierCode4() {
+                        const texte = document.getElementById('code-api-4').innerText;
+
+                        navigator.clipboard.writeText(texte).then(() => {
+                        alert('Code copié avec succès !');
+                        });
+
+                    }
+                    </script>
+                    
+                    
+                            
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+{% endblock %}
